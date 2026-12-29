@@ -1,0 +1,23 @@
+{
+ "crowd": {},
+ "tea": {
+  "sign": 3.324,
+  "pour": 5.191,
+  "boil": 6.422,
+  "freeze": 7.583
+ },
+ "xray": {
+  "flash": 0.878
+ },
+ "cave": {},
+ "oxygen": {},
+ "water": {},
+ "food": {
+  "lift": 1.265
+ },
+ "pipe": {
+  "burst": 0.968,
+  "call": 2.138
+ },
+ "sunset": {}
+}
