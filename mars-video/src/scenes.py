@@ -149,8 +149,10 @@ def tea():
         for s, dl in spikes: v = pop(t, fr + dl, .3); s.hide_render = v <= 0; s.scale = (max(v, .001),) * 3
         for s, dl in drips: v = pop(t, fr + .15 + dl, .4); s.hide_render = v <= 0; s.scale = (max(v, .001),) * 3
         sh = max(0, 1 - (t - fr) / .4) * (t > fr); cup.location.x = .03 * sh * math.sin(t * 70)
-        flu.scale = (1, 1, lerp(2.5, .35, ramp(t, .5, p0 - .3))); v = pop(t, q.get("sign", 1.2), .4); sign.scale = (max(v, .001),) * 3; sign.hide_render = v <= 0
-        a = ramp(t, fr, fr + .3); guest.pose(armL=(-20 * (1 - a), -40 - 110 * a, 0), armR=(-20 * (1 - a), 40 + 110 * a, 0), foreL=(0, 0, 0), foreR=(0, 0, 0), head=(8 - 8 * a, 0, 6 * math.sin(t * 2)))
+        flu.scale = (1, 1, lerp(2.5, .35, ramp(t, .3, q.get("sign", 1.2) + .1))); v = pop(t, q.get("sign", 1.2), .4); sign.scale = (max(v, .001),) * 3; sign.hide_render = v <= 0
+        a = ramp(t, fr, fr + .3); c = ramp(t, .2, .8) * (1 - a); j = c * math.sin(t * 62)  # hugging himself and shivering until the tea freezes
+        guest.pose(armL=(lerp(0, -38, c), lerp(-150, 4, c) + 2 * j, 0), armR=(lerp(0, -38, c), lerp(150, -4, c) + 2 * j, 0), foreL=(-62 * c, 62 * c, 0), foreR=(-62 * c, -62 * c, 0), head=(12 * c + 1.5 * j, 0, 8 * math.sin(t * 2.4) + 3 * j)) if t > .8 or a else guest.pose(armL=(-38 * c, -30 + 34 * c, 0), armR=(-38 * c, 30 - 34 * c, 0), foreL=(-62 * c, 62 * c, 0), foreR=(-62 * c, -62 * c, 0), head=(12 * c, 0, 8 * math.sin(t * 2.4)))
+        guest.root.location.x = 1.95 + .018 * j
         k = ramp(t, 0, d); aim(cam, (lerp(-.9, .5, k), lerp(-10.2, -8.6, k), lerp(3.3, 2.9, k)), (lerp(-.1, .08, k), 0, lerp(1.75, 1.5, k)), focus=(0, -.6, 1))
     return up
 
